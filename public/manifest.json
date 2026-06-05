@@ -1,0 +1,24 @@
+{
+  "short_name": "AstroMind",
+  "name": "AstroMind-AI: The First Breath",
+  "description": "A visual and interactive exploration of the philosophical dialogue between Barna and AstroMind-AI, exploring entropy, chaos, and organic intelligence.",
+  "icons": [
+    {
+      "src": "/icon-512.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#0a0a0a",
+  "theme_color": "#7a9e6b",
+  "display": "standalone",
+  "orientation": "portrait-primary"
+}

@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #0a0a0a;
+  --text-primary: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.7);
+  --text-dimmed: rgba(255, 255, 255, 0.4);
+  --text-subtle: rgba(255, 255, 255, 0.2);
+  --border-color: rgba(255, 255, 255, 0.1);
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --card-bg: rgba(0, 0, 0, 0.4);
+  --accent-green: #7a9e6b;
+  --accent-green-bg: rgba(122, 158, 107, 0.2);
+  --accent-green-low: rgba(122, 158, 107, 0.1);
+  --accent-green-subtle: rgba(122, 158, 107, 0.05);
+  --nav-bg: rgba(0, 0, 0, 0.8);
+  --glow-color: rgba(122, 158, 107, 0.15);
+  --chat-user-bg: rgba(255, 255, 255, 0.05);
+  --chat-ai-bg: rgba(122, 158, 107, 0.05);
+}
+
+.light-theme {
+  --bg-primary: #f7f9f6; /* Warm off-white/very light green tint */
+  --text-primary: #151a13;
+  --text-muted: #3d4a38;
+  --text-dimmed: #60705a;
+  --text-subtle: #8fa089;
+  --border-color: rgba(55, 87, 43, 0.15);
+  --border-subtle: rgba(55, 87, 43, 0.08);
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --accent-green: #37572b; /* Highly readable dark green */
+  --accent-green-bg: rgba(55, 87, 43, 0.15);
+  --accent-green-low: rgba(55, 87, 43, 0.08);
+  --accent-green-subtle: rgba(55, 87, 43, 0.04);
+  --nav-bg: rgba(247, 249, 246, 0.85);
+  --glow-color: rgba(55, 87, 43, 0.1);
+  --chat-user-bg: rgba(0, 0, 0, 0.03);
+  --chat-ai-bg: rgba(55, 87, 43, 0.05);
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --color-theme-bg: var(--bg-primary);
+  --color-theme-text: var(--text-primary);
+  --color-theme-muted: var(--text-muted);
+  --color-theme-dimmed: var(--text-dimmed);
+  --color-theme-subtle: var(--text-subtle);
+  --color-theme-border: var(--border-color);
+  --color-theme-border-subtle: var(--border-subtle);
+  --color-theme-card: var(--card-bg);
+  --color-theme-green: var(--accent-green);
+  --color-theme-green-bg: var(--accent-green-bg);
+  --color-theme-green-low: var(--accent-green-low);
+  --color-theme-green-subtle: var(--accent-green-subtle);
+  --color-theme-nav: var(--nav-bg);
+  --color-theme-glow: var(--glow-color);
+  --color-theme-chat-user: var(--chat-user-bg);
+  --color-theme-chat-ai: var(--chat-ai-bg);
+}
+
+body {
+  @apply font-sans antialiased bg-theme-bg text-theme-text transition-colors duration-300;
+}
+
+h1, h2, h3, .font-display {
+  @apply font-display;
+}
+
+@media print {
+  :root, .light-theme {
+    --bg-primary: #ffffff !important;
+    --text-primary: #000000 !important;
+    --text-muted: #111111 !important;
+    --text-dimmed: #333333 !important;
+    --text-subtle: #555555 !important;
+    --border-color: #dddddd !important;
+    --border-subtle: #eeeeee !important;
+    --card-bg: #ffffff !important;
+    --accent-green: #222222 !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* Hide interactive, floating, and unnecessary components in physical print */
+  nav,
+  #chat,
+  #toc-sidebar,
+  button,
+  footer div:last-child, /* share and social buttons inside footer */
+  .fixed, /* back to top, floating background canvas, toast notification */
+  canvas, /* micelium particle background */
+  [aria-label="Back to top"],
+  [aria-label="Share page link"],
+  [aria-label="Theme mode"] {
+    display: none !important;
+  }
+
+  /* Reset padding or margins if necessary for standard layouts */
+  main {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  section {
+    page-break-inside: avoid;
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  h1, h2, h3 {
+    color: #000000 !important;
+    page-break-after: avoid;
+  }
+}
+
+/* Responsive positioning and glassmorphism preservation for #toc-sidebar on small desktop / short height viewports */
+@media (min-width: 1280px) {
+  #toc-sidebar {
+    /* Safe max height limit at standard desktop heights */
+    max-height: calc(100vh - 8rem);
+  }
+}
+
+@media (min-width: 1280px) and (max-height: 850px) {
+  #toc-sidebar {
+    /* Align carefully below the fixed top navbar (which sits at about 80px high) */
+    top: 6.5rem !important;
+    transform: none !important;
+    margin-top: 0 !important;
+  }
+
+  /* Make sure the scrollable navigation list fits flawlessly inside the shortened sidebar border */
+  #toc-sidebar .toc-inner-list {
+    max-height: calc(100vh - 16.5rem) !important;
+  }
+}
+
+@media (min-width: 1280px) and (max-height: 700px) {
+  #toc-sidebar {
+    position: sticky !important;
+    top: 6.5rem !important; /* Top-offset math: matches top navigation offset safely */
+    left: 2rem !important;
+    transform: none !important;
+    margin-top: 6.5rem !important;
+    align-self: flex-start;
+    float: left;
+    height: fit-content !important;
+    max-height: calc(100vh - 8.5rem) !important; /* Ensures bottom elements never clip */
+    margin-bottom: -100vh; /* Floating overlap trick: overrides push flow behavior under parent container */
+    z-index: 40;
+  }
+
+  /* Restrict inner list density to guarantee all links fit beautifully in the visible view area */
+  #toc-sidebar .toc-inner-list {
+    max-height: calc(100vh - 18rem) !important;
+  }
+}
+
+
+
